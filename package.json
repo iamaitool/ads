@@ -1,0 +1,12 @@
+{
+  "name": "amazon-ads-analyzer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ChatGPT-style Amazon advertising report analysis system",
+  "scripts": {
+    "test": "node --check app.js"
+  },
+  "keywords": ["amazon", "ads", "analytics"],
+  "author": "",
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Amazon Ads Insight Chat</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">A</span><div><strong>Ads Insight</strong><small>Amazon 广告分析</small></div></div>
+      <button class="new-chat" id="resetBtn">+ 新建分析</button>
+      <section class="side-card">
+        <h2>支持报告</h2>
+        <p>可同时上传任意多个 CSV / TSV / TXT 报告，例如 Sponsored Products、Search Term、Campaign、Placement、Advertised Product。</p>
+      </section>
+      <section class="side-card muted">
+        <h2>分析流程</h2>
+        <ol>
+          <li>上传广告报告</li>
+          <li>系统自动识别字段与指标</li>
+          <li>生成分析目标或自定义目标</li>
+          <li>执行并输出可行动结论</li>
+        </ol>
+      </section>
+    </aside>
+
+    <section class="chat-panel">
+      <header class="topbar">
+        <div><h1>亚马逊广告分析系统</h1><p>上传多类型广告报告，像 ChatGPT 一样自动生成目标并给出洞察。</p></div>
+        <span class="status-pill" id="statusPill">等待上传</span>
+      </header>
+
+      <section class="messages" id="messages" aria-live="polite">
+        <article class="message assistant">
+          <div class="avatar">AI</div>
+          <div class="bubble">
+            <h2>你好，我可以帮你分析亚马逊广告表现。</h2>
+            <p>请上传一个或多个广告报告。系统会自动汇总花费、销售额、ACOS、ROAS、CTR、CVR、CPC 等指标，并根据数据生成分析目标。</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <div class="upload-card" id="dropZone">
+          <input id="fileInput" type="file" multiple accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values,text/plain" />
+          <div class="upload-icon">↥</div>
+          <h2>拖拽或点击上传广告报告</h2>
+          <p>支持任意数量报告；系统会自动检测分隔符并合并可识别指标。</p>
+        </div>
+
+        <div class="insight-grid" id="summaryGrid"></div>
+
+        <div class="goal-card">
+          <div class="goal-header">
+            <div><h2>分析目标</h2><p>自动生成目标，也可以补充你的自定义目标。</p></div>
+            <button id="generateGoalsBtn" disabled>自动生成目标</button>
+          </div>
+          <div id="goalsList" class="goals-list empty">上传报告后将显示建议目标。</div>
+          <label for="customGoal">自定义分析目标</label>
+          <textarea id="customGoal" rows="3" placeholder="例如：找出高花费低转化关键词，并给出否词建议。"></textarea>
+          <button class="primary" id="runAnalysisBtn" disabled>执行分析</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <template id="metricCardTemplate">
+    <article class="metric-card"><span></span><strong></strong><small></small></article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
